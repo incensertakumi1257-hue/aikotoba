@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ひみつの合言葉</title>
+<meta name="claude:search" content="A phone-sized birthday scavenger-hunt lock: a handwritten investigation request card explains the game, then at each stop the player enters one hidden digit. Each correct digit spins a slot-machine reel on a holographic padlock; after four digits the padlock opens, confetti and balloons fly and a special message card appears. Pastel lavender, periwinkle and pink with bunting, balloons and sparkles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Yusei+Magic&family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2d2860;--sub:#6f6aa3;--acc:#7b63f2;--pink:#f08fc8;--peri:#86a3ff;--glass:rgba(255,255,255,.6);--line:rgba(255,255,255,.85);--grad:linear-gradient(135deg,#8b6ff5,#7f9dff 50%,#ef8fd0)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(165deg,#f4f1ff 0%,#e1e3ff 40%,#e8dcff 70%,#fbe1f3 100%) fixed;color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 18px 28px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.star{position:absolute;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw 2.6s ease-in-out infinite;filter:drop-shadow(0 0 4px #fff)}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.bal{position:absolute;bottom:-160px;width:54px;height:66px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;opacity:.55;animation:up linear infinite}
+.bal::before{content:"";position:absolute;left:14px;top:12px;width:12px;height:18px;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(25deg)}
+.bal::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:70px;background:rgba(110,100,180,.35)}
+@keyframes up{to{transform:translate(var(--sway),-130vh) rotate(8deg)}}
+</style>
+<div class="sky" id="sky"></div>
+
+<style>
+.bunting{position:relative;height:56px;margin:0 -18px;overflow:hidden}
+.bunting svg{position:absolute;inset:0;width:100%;height:100%}
+.flags{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-around;padding:0 4px}
+.flags i{width:26px;height:32px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:swing 3s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(6deg)}}
+header{text-align:center;margin-top:-6px}
+header p{margin:0;font-family:"Dancing Script",cursive;font-size:30px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1{margin:4px 0 0;font-size:30px;line-height:1.15;font-weight:900;letter-spacing:.05em}
+</style>
+<main>
+<div class="bunting" aria-hidden="true">
+  <svg viewBox="0 0 400 56" preserveAspectRatio="none"><path d="M0 6 Q200 30 400 6" stroke="#b9b2e8" stroke-width="1.5" fill="none"/></svg>
+  <div class="flags" id="flags"></div>
+</div>
+<header>
+  <p>Happy Birthday</p>
+  <h1>ひみつの合言葉</h1>
+</header>
+
+<style>
+.lock{position:relative;width:min(310px,86vw);margin:2px auto 0;padding-top:72px}
+.lock.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px) rotate(-1.5deg)}40%,80%{transform:translateX(9px) rotate(1.5deg)}}
+.shackle{position:absolute;z-index:0;left:21%;width:58%;top:0;height:118px;border:17px solid #dcd8fa;border-bottom:0;border-radius:100px 100px 0 0;box-shadow:inset 0 5px 0 rgba(255,255,255,.9),0 -3px 0 rgba(150,140,230,.35),0 0 22px rgba(255,255,255,.8);transform-origin:92% 100%}
+.lock.open .shackle{animation:openS 1.3s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes openS{40%{transform:translateY(-34px)}100%{transform:translateY(-34px) rotate(24deg)}}
+.lbody{position:relative;z-index:1;overflow:hidden;border-radius:30px;padding:24px 16px 16px;background:linear-gradient(125deg,#c9bfff,#a9c3ff,#f4c4ec,#b8a8ff,#a9c3ff);background-size:300% 300%;animation:holo 8s ease-in-out infinite alternate;box-shadow:0 26px 50px -12px rgba(110,90,220,.5),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -8px 16px rgba(90,70,190,.22)}
+@keyframes holo{to{background-position:100% 100%}}
+.lbody::before{content:"";position:absolute;inset:8px;border-radius:24px;border:1px solid rgba(255,255,255,.65);pointer-events:none}
+.lbody::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(20deg);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+.reels{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reel{position:relative;height:72px;border-radius:16px;background:#fdfcff;overflow:hidden;box-shadow:inset 0 4px 10px rgba(70,55,160,.28);transition:box-shadow .4s}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#fdfcff 0,transparent 30%,transparent 70%,#fdfcff 100%);pointer-events:none}
+.reel.on{box-shadow:inset 0 4px 10px rgba(70,55,160,.15),0 0 0 3px #fff,0 0 24px 6px rgba(255,255,255,.95)}
+.reel.on.pop{animation:rpop .5s}
+@keyframes rpop{50%{transform:scale(1.14)}}
+.strip div{height:72px;display:grid;place-items:center;font-size:40px;font-weight:900;color:var(--ink)}
+.reel.on .strip div{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.strip div.q{color:#c3bfee}
+.lamps{position:relative;z-index:1;display:flex;justify-content:center;gap:16px;margin-top:16px}
+.lamp{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4);box-shadow:inset 0 1px 2px rgba(70,55,160,.3);transition:.4s}
+.lamp.on{background:#fff;box-shadow:0 0 12px 5px rgba(255,255,255,.95),0 0 22px 8px rgba(240,143,200,.5)}
+.hole{position:relative;z-index:1;width:18px;height:28px;margin:12px auto 0;border-radius:9px 9px 4px 4px;background:rgba(70,55,160,.35);clip-path:polygon(0 0,100% 0,100% 45%,70% 55%,80% 100%,20% 100%,30% 55%,0 45%)}
+.spark{position:absolute;left:50%;top:55%;width:9px;height:9px;pointer-events:none;z-index:3;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(1.6);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3) rotate(180deg);opacity:0}}
+</style>
+<div class="lock" id="lock">
+  <div class="shackle"></div>
+  <div class="lbody">
+    <div class="reels" id="reels"></div>
+    <div class="lamps" id="lamps"></div>
+    <div class="hole"></div>
+  </div>
+</div>
+
+<style>
+.card{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px -12px rgba(110,90,220,.4);animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card h2{margin:0;font-size:24px;line-height:1.3}
+.step{margin:0 0 4px;color:var(--acc);font-weight:700;font-size:14px}
+.card p.t{margin:10px 0 0;color:var(--sub)}
+.big{position:relative;overflow:hidden;display:block;width:100%;min-height:56px;border-radius:18px;margin-top:18px;background:var(--grad);background-size:200% 100%;color:#fff;font-weight:900;font-size:18px;letter-spacing:.06em;box-shadow:0 12px 22px -8px rgba(123,99,242,.7);animation:btn 4s ease-in-out infinite alternate}
+@keyframes btn{to{background-position:100% 0}}
+.big:active{transform:scale(.98)}
+
+#intro{position:relative;background:#fffdfd;background-image:repeating-linear-gradient(transparent 0 33px,#ece8fb 33px 34px);background-position:0 14px;padding:22px 22px 20px;transform:rotate(-1deg);box-shadow:0 18px 34px -14px rgba(110,90,220,.45),0 0 0 6px rgba(255,255,255,.5)}
+#intro::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(240,143,200,.45);transform:rotate(-3deg);border-radius:3px}
+#intro h2{font-size:25px;padding-right:72px}
+#intro h2 span{background:linear-gradient(transparent 62%,rgba(240,143,200,.4) 62%)}
+#intro .memo{margin:12px 0 0;font-family:"Yusei Magic",sans-serif;font-size:18px;line-height:34px;color:#3b3478}
+#intro .from{margin:6px 0 0;text-align:right;font-family:"Yusei Magic",sans-serif;color:var(--acc)}
+.seal{position:absolute;top:16px;right:16px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:3px solid #e06aa8;color:#e06aa8;font-weight:900;font-size:17px;transform:rotate(14deg);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #e06aa8;opacity:.85}
+</style>
+<section class="card" id="intro">
+  <div class="seal">極秘</div>
+  <h2><span>たくんからの調査依頼</span></h2>
+  <p class="memo">これから行くそれぞれのお店のどこかで、数字が一つ何かしらの形でわかるよ～ん！<br>4つ揃うとスペシャルメッセージが出るよん！</p>
+  <p class="from">― たくん より</p>
+  <button class="big" id="startBtn">調査開始！</button>
+</section>
+
+<style>
+#play .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.digit{width:64px;height:72px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:42px;font-weight:900;box-shadow:inset 0 3px 8px rgba(70,55,160,.18),0 0 0 3px rgba(255,255,255,.8);flex:none}
+.digit.empty{color:#cdc9f0}
+.msg{min-height:24px;margin:10px 0 0;text-align:center;color:#d0508f;font-weight:700;font-size:14px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.pad button{min-height:58px;border-radius:16px;background:rgba(255,255,255,.75);font-size:26px;font-weight:700;box-shadow:0 3px 0 rgba(130,115,230,.2)}
+.pad button:active{background:#fff;transform:translateY(2px);box-shadow:0 1px 0 rgba(130,115,230,.2)}
+.pad .ok{background:var(--grad);color:#fff;font-size:18px;font-weight:900}
+.pad button:disabled{opacity:.5}
+</style>
+<section class="card hide" id="play">
+  <div class="row">
+    <div>
+      <p class="step" id="pStep"></p>
+      <h2>見つけた数字は？</h2>
+    </div>
+    <div class="digit empty" id="digit">?</div>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="pad" id="pad"></div>
+</section>
+
+<section class="card hide" id="clear">
+  <p class="step" id="cStep"></p>
+  <h2 id="cTitle"></h2>
+  <p class="t" id="cText"></p>
+  <button class="big" id="nextBtn">次のお店へ</button>
+</section>
+
+<style>
+#final{text-align:center;position:relative;overflow:hidden;padding:26px 20px;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(240,234,255,.88));animation:reveal 1s cubic-bezier(.2,1.2,.4,1)}
+@keyframes reveal{from{opacity:0;transform:scale(.6) rotateX(50deg)}}
+#final::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 60%,rgba(160,140,255,.35) 70%,rgba(240,143,200,.35) 80%,transparent 90%);animation:spin 6s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+#final>*{position:relative}
+#final .hb{font-family:"Dancing Script",cursive;font-size:46px;line-height:1;margin:0 0 16px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#final .l1,#final .l2{margin:0;font-size:19px;font-weight:700}
+#final .code{margin:6px 0;font-size:clamp(56px,19vw,78px);line-height:1.1;font-weight:900;letter-spacing:.08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(123,99,242,.3))}
+.conf{position:fixed;top:-20px;z-index:20;width:9px;height:15px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--sx),110vh) rotate(720deg)}}
+</style>
+<section class="card hide" id="final">
+  <p class="hb">Happy Birthday</p>
+  <p class="l1">ホテルの受付に</p>
+  <p class="code">1109</p>
+  <p class="l2">って伝えてね</p>
+</section>
+
+<style>
+footer{margin-top:auto;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+footer button{min-height:44px;padding:0 12px;color:var(--sub);font-size:13px;text-decoration:underline}
+#confirm{position:fixed;inset:0;z-index:30;background:rgba(45,40,96,.35);display:grid;place-items:center;padding:20px}
+#confirm .card{max-width:340px;text-align:center;background:rgba(255,255,255,.94)}
+#confirm .btns{display:flex;gap:10px;margin-top:14px}
+#confirm .btns button{flex:1;min-height:48px;border-radius:14px;background:#ecebff;font-weight:700}
+#confirm .btns .yes{background:var(--acc);color:#fff}
+</style>
+<footer>
+  <button id="soundBtn">音：オン</button>
+  <button id="resetBtn">最初からやり直す</button>
+</footer>
+<div id="confirm" class="hide" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 style="font-size:19px">最初からやり直す？</h2>
+    <p class="t">解除した数字が全部リセットされます。</p>
+    <div class="btns"><button id="noBtn">やめる</button><button class="yes" id="yesBtn">リセット</button></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+{
+const CODE = ["1","1","0","9"];
+const KEY = "aikotoba-1109-v2";
+const $ = id => document.getElementById(id);
+const N = CODE.length, H = 72, LOOPS = 3;
+const PAL = ["#b7a6ff","#9fb8ff","#f6a9d6","#d6c8ff","#ffd1ea","#a8d4ff"];
+let st = { started:false, got:0, view:"intro", sound:true };
+let typed = "", busy = false, ac = null;
+const rnd = (a,b) => a + Math.random()*(b-a);
+
+/* 背景：星と風船、ガーランド */
+$("sky").innerHTML =
+  Array.from({length:14},()=>`<i class="star" style="left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${-rnd(0,2.6)}s;transform:scale(${rnd(.4,1)})"></i>`).join("") +
+  Array.from({length:7},(_,i)=>`<i class="bal" style="left:${rnd(0,92)}%;background:radial-gradient(circle at 35% 30%,#fff 0,${PAL[i%6]} 45%);animation-duration:${rnd(16,26)}s;animation-delay:${-rnd(0,26)}s;--sway:${rnd(-40,40)}px"></i>`).join("");
+$("flags").innerHTML = Array.from({length:11},(_,i)=>`<i style="background:${PAL[i%6]};animation-delay:${-i*.3}s;margin-top:${Math.round(Math.sin(i/10*Math.PI)*12)}px"></i>`).join("");
+
+/* 錠前のリール */
+const digits = [...Array(LOOPS)].flatMap(()=>[0,1,2,3,4,5,6,7,8,9]);
+$("reels").innerHTML = CODE.map(()=>`<div class="reel"><div class="strip"><div class="q">?</div>${digits.map(d=>`<div>${d}</div>`).join("")}</div></div>`).join("");
+$("lamps").innerHTML = CODE.map(()=>`<span class="lamp"></span>`).join("");
+const reels = [...document.querySelectorAll(".reel")], lamps = [...document.querySelectorAll(".lamp")];
+
+function setReel(i, on, animate){
+  const strip = reels[i].firstElementChild;
+  const idx = on ? 1 + 10*(LOOPS-1) + Number(CODE[i]) : 0;
+  strip.style.transition = animate ? "transform 1.9s cubic-bezier(.12,.75,.2,1)" : "none";
+  strip.style.transform = `translateY(${-idx*H}px)`;
+  if(!animate){ reels[i].classList.toggle("on", on); lamps[i].classList.toggle("on", on); }
+}
+function syncLock(){
+  CODE.forEach((_,i)=>setReel(i, i < st.got, false));
+  $("lock").classList.toggle("open", st.got >= N && st.view==="final");
+}
+
+/* 音 */
+function audio(){ if(!st.sound) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){ ac=null; } return ac; }
+function tone(f, d, type="sine", v=.12, when=0){
+  const a = audio(); if(!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+d);
+}
+function ticks(){ let t=0, gap=.035; for(let k=0;k<22;k++){ tone(1700,.03,"triangle",.05,t); t+=gap; gap*=1.11; } }
+const chime = () => { tone(988,.5,"sine",.12); tone(1319,.7,"sine",.1,.1); };
+const buzz = () => { tone(180,.18,"square",.06); tone(150,.22,"square",.06,.12); };
+const fanfare = () => [523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.6,"sine",.1,i*.11));
+
+function sparks(n=18){
+  const lock = $("lock"), cols = ["#ffffff","#b9a9ff","#9fb6ff","#ffc2e6"];
+  for(let i=0;i<n;i++){
+    const s = document.createElement("i"), a = Math.random()*Math.PI*2, r = rnd(90,190);
+    s.className = "spark"; s.style.background = cols[i%4];
+    s.style.setProperty("--dx", Math.cos(a)*r+"px"); s.style.setProperty("--dy", Math.sin(a)*r+"px");
+    lock.appendChild(s); setTimeout(()=>s.remove(), 1200);
+  }
+}
+function confetti(n=90){
+  for(let i=0;i<n;i++){
+    const c = document.createElement("i"), d = rnd(2.6,5);
+    c.className = "conf"; c.style.left = rnd(0,100)+"vw"; c.style.background = PAL[i%6];
+    c.style.animationDuration = d+"s"; c.style.animationDelay = rnd(0,1.6)+"s"; c.style.setProperty("--sx", rnd(-80,80)+"px");
+    if(i%3===0){ c.style.borderRadius="50%"; c.style.height="9px"; }
+    document.body.appendChild(c); setTimeout(()=>c.remove(), (d+1.8)*1000);
+  }
+}
+
+/* 画面 */
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function show(v){
+  ["intro","play","clear","final"].forEach(x=>$(x).classList.toggle("hide", x!==v));
+  st.view = v; save();
+}
+function play(){
+  $("pStep").textContent = `${st.got+1}軒目のお店`;
+  typed = ""; drawDigit(); $("msg").textContent = ""; padLock(false);
+  show("play");
+}
+function clearView(){
+  const n = st.got;
+  $("cStep").textContent = `${n}軒目 クリア`;
+  $("cTitle").textContent = `${n}つ目、解除！`;
+  $("cText").textContent = `残りの鍵はあと${N-n}つ。次のお店でも探してみてね。`;
+  show("clear");
+}
+function final(){ show("final"); $("lock").classList.add("open"); }
+
+function render(){
+  syncLock();
+  if(!st.started) show("intro");
+  else if(st.got >= N) final();
+  else if(st.view==="clear") clearView();
+  else play();
+  $("soundBtn").textContent = "音：" + (st.sound ? "オン" : "オフ");
+}
+
+function drawDigit(){ const d=$("digit"); d.textContent = typed || "?"; d.classList.toggle("empty", !typed); }
+function padLock(b){ busy = b; document.querySelectorAll("#pad button").forEach(x=>x.disabled=b); }
+function key(k){
+  if(busy) return;
+  $("msg").textContent = "";
+  if(k==="del") typed = "";
+  else if(k==="ok") return check();
+  else { typed = k; tone(1200,.05,"triangle",.05); }
+  drawDigit();
+}
+function check(){
+  if(!typed){ $("msg").textContent = "数字を入れてね"; return; }
+  if(typed !== CODE[st.got]){
+    buzz(); const l=$("lock"); l.classList.remove("shake"); void l.offsetWidth; l.classList.add("shake");
+    $("msg").textContent = "カチッ…ひらかない。もう一回さがしてみて";
+    typed = ""; drawDigit(); return;
+  }
+  const i = st.got; padLock(true);
+  $("lock").scrollIntoView({behavior:"smooth", block:"center"});
+  ticks(); setReel(i, true, true);
+  setTimeout(()=>{
+    reels[i].classList.add("on","pop"); lamps[i].classList.add("on"); chime(); sparks(14);
+    setTimeout(()=>reels[i].classList.remove("pop"), 600);
+    st.got++; save();
+    if(st.got < N){ setTimeout(clearView, 700); return; }
+    setTimeout(()=>{ fanfare(); sparks(40); $("lock").classList.add("open"); }, 800);
+    setTimeout(()=>{ show("final"); confetti(); $("final").scrollIntoView({behavior:"smooth", block:"center"}); }, 2200);
+  }, 1950);
+}
+
+/* 並び：1-9 / けす 0 解除 */
+$("pad").innerHTML = ["1","2","3","4","5","6","7","8","9","del","0"]
+  .map(k=>`<button data-k="${k}">${k==='del'?'けす':k}</button>`).join("") + `<button data-k="ok" class="ok">解除</button>`;
+$("pad").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) key(b.dataset.k); });
+document.addEventListener("keydown", e=>{ if(st.view!=="play") return;
+  if(/^[0-9]$/.test(e.key)) key(e.key); else if(e.key==="Backspace") key("del"); else if(e.key==="Enter") key("ok"); });
+
+$("startBtn").addEventListener("click", ()=>{ audio(); st.started=true; st.got=0; chime(); play(); });
+$("nextBtn").addEventListener("click", play);
+$("final").addEventListener("click", ()=>{ confetti(40); sparks(20); });
+$("soundBtn").addEventListener("click", ()=>{ st.sound=!st.sound; save(); $("soundBtn").textContent = "音：" + (st.sound?"オン":"オフ"); });
+$("resetBtn").addEventListener("click", ()=>$("confirm").classList.remove("hide"));
+$("noBtn").addEventListener("click", ()=>$("confirm").classList.add("hide"));
+$("yesBtn").addEventListener("click", ()=>{ $("confirm").classList.add("hide"); st={started:false,got:0,view:"intro",sound:st.sound}; $("lock").classList.remove("open"); save(); render(); });
+
+window.claude?.hot?.snapshot?.(()=>st);
+const start = d => {
+  if(d && typeof d.got==="number") st = Object.assign(st,d);
+  else { try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s) st = Object.assign(st,s); }catch(e){} }
+  render();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
